@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>陈总的惊喜饭盒 · 午餐星球</title>
+<!-- v8 · 2026-12-08：星球缩小不压字、礼盒加旋转光芒/脉冲光环/浮动、页脚改每日健康提示 -->
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -71,20 +72,20 @@
   .s2-head h2 { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; font-size: 26px; letter-spacing: 2px; }
   .s2-head p { color: var(--ink-soft); font-size: 13px; margin-top: 8px; }
   .s2-en { font-size: 11px; letter-spacing: 4px; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
-  .planet-field { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 16px; padding: 26px 10px 18px; margin-top: 6px; background:
+  .planet-field { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 20px; padding: 30px 14px 22px; margin-top: 10px; background:
     radial-gradient(220px 150px at 12% 18%, rgba(244,167,185,.20), rgba(244,167,185,0) 70%),
     radial-gradient(240px 160px at 88% 30%, rgba(179,136,235,.18), rgba(179,136,235,0) 70%),
     radial-gradient(260px 170px at 50% 88%, rgba(168,218,220,.20), rgba(168,218,220,0) 70%); border-radius: 24px; }
   .planet { position: relative; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .planet:before { content: ""; position: absolute; left: 50%; top: -10px; width: 104px; height: 104px; margin-left: -52px; border-radius: 50%; background: var(--c); filter: blur(20px); opacity: .22; }
-  .planet .ball { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto; position: relative; transition: transform .2s ease, box-shadow .2s ease;
+  .planet:before { content: ""; position: absolute; left: 50%; top: -8px; width: 84px; height: 84px; margin-left: -42px; border-radius: 50%; background: var(--c); filter: blur(16px); opacity: .22; }
+  .planet .ball { width: 66px; height: 66px; border-radius: 50%; margin: 0 auto; position: relative; transition: transform .2s ease, box-shadow .2s ease;
     background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), var(--c) 42%, var(--c2) 100%);
     box-shadow: 0 8px 18px rgba(122,72,20,.18), inset -10px -8px 20px rgba(0,0,0,.12); }
-  .planet .ball .ring { position: absolute; left: -11px; right: -11px; top: 50%; height: 20px; margin-top: -10px; border: 2px solid rgba(201,162,75,.55); border-radius: 50%; transform: rotate(-16deg); }
-  .planet .ball .odot { position: absolute; right: 2px; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.95); }
+  .planet .ball .ring { position: absolute; left: -8px; right: -8px; top: 50%; height: 15px; margin-top: -7.5px; border: 2px solid rgba(201,162,75,.55); border-radius: 50%; transform: rotate(-16deg); }
+  .planet .ball .odot { position: absolute; right: 1px; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.95); }
   .planet .peng { font-size: 9px; letter-spacing: 3px; color: var(--muted); margin-top: 2px; }
-  .planet .pstate { font-size: 16px; font-weight: 800; margin-top: 5px; }
-  .planet.sel .ball { transform: scale(1.14); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--c), 0 0 28px var(--c); }
+  .planet .pstate { font-size: 15px; font-weight: 800; margin-top: 6px; }
+  .planet.sel .ball { transform: scale(1.08); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--c), 0 0 28px var(--c); }
   .planet.sel .pstate { color: var(--red-deep); }
   .tarot-link { display: block; margin: 16px auto 0; background: none; border: none; cursor: pointer; font-size: 14px; color: var(--red-deep); text-decoration: underline; text-underline-offset: 3px; }
   .menu-toggle { display: block; margin: 20px auto 0; background: none; border: none; cursor: pointer; font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
@@ -124,8 +125,8 @@
   .switch input:checked + .slider:before { transform: translateX(22px); }
   /* ---------- gift box ---------- */
   .gift-stage { position: relative; text-align: center; padding: 32px 0 8px; overflow: visible; }
-  .gift-glow { position: absolute; left: 50%; top: 58%; width: 260px; height: 120px; transform: translate(-50%,-50%); background: radial-gradient(ellipse at center, rgba(232,201,122,.55), rgba(232,201,122,0) 70%); border-radius: 50%; pointer-events: none; }
-  .gift { width: 170px; height: 170px; margin: 0 auto; position: relative; cursor: pointer; filter: drop-shadow(0 14px 18px rgba(122,72,20,.22)); }
+  .gift-glow { position: absolute; left: 50%; top: 58%; width: 300px; height: 150px; transform: translate(-50%,-50%); background: radial-gradient(ellipse at center, rgba(232,201,122,.7), rgba(232,201,122,0) 70%); border-radius: 50%; pointer-events: none; }
+  .gift { width: 170px; height: 170px; margin: 0 auto; position: relative; z-index: 1; cursor: pointer; filter: drop-shadow(0 14px 18px rgba(122,72,20,.22)); animation: bob 2.8s ease-in-out infinite; }
   .gift-shadow { position: absolute; left: 50%; bottom: -8px; width: 130px; height: 16px; margin-left: -65px; border-radius: 50%; background: rgba(122,72,20,.18); filter: blur(4px); }
   .gift-body { position: absolute; left: 18px; right: 18px; top: 62px; bottom: 6px; border-radius: 6px 6px 12px 12px;
     background: linear-gradient(160deg, #e05a33, #c2451f 60%, #a83a1a); }
@@ -143,6 +144,13 @@
   .gift.shaking { animation: shake .12s infinite; }
   .gift.open .gift-lid { transform: translateY(-64px) rotate(-16deg); opacity: 0; }
   .gift.open .gift-bow { opacity: 0; }
+  .gift.open { animation: none; }
+  .gift.open .gift-ring { display: none; }
+  .gift-ring { position: absolute; inset: -12px; border-radius: 50%; border: 2px solid rgba(232,201,122,.75); animation: ringPulse 2.2s ease-out infinite; pointer-events: none; }
+  .gift-rays { position: absolute; left: 50%; top: 118px; width: 320px; height: 320px; margin: -160px 0 0 -160px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(232,201,122,.30) 0deg 7deg, rgba(232,201,122,0) 7deg 20deg); -webkit-mask-image: radial-gradient(circle, #000 0 34%, transparent 70%); mask-image: radial-gradient(circle, #000 0 34%, transparent 70%); animation: spin 26s linear infinite; pointer-events: none; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes ringPulse { 0% { transform: scale(.88); opacity: .9; } 100% { transform: scale(1.18); opacity: 0; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes shake { 0%{transform:rotate(-3deg)} 25%{transform:rotate(3deg) translateY(-2px)} 50%{transform:rotate(-2deg)} 75%{transform:rotate(2deg) translateY(1px)} 100%{transform:rotate(0)} }
   .slot { font-size: 15px; color: var(--red-deep); min-height: 22px; margin-top: 12px; font-weight: 700; position: relative; z-index: 2; }
   .gift-hint { font-size: 13px; color: var(--muted); margin-top: 6px; position: relative; z-index: 2; }
@@ -150,6 +158,8 @@
   .spark.s1 { left: 12%; top: 22%; }
   .spark.s2 { right: 10%; top: 30%; animation-delay: .8s; font-size: 12px; }
   .spark.s3 { left: 22%; bottom: 12%; animation-delay: 1.5s; font-size: 11px; }
+  .spark.s4 { right: 16%; top: 12%; animation-delay: 2s; font-size: 13px; }
+  .spark.s5 { left: 8%; top: 52%; animation-delay: .4s; font-size: 10px; }
   .confetti-layer { position: absolute; inset: -10px 0 0; pointer-events: none; overflow: hidden; z-index: 5; }
   .cf { position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px; animation: cf-fall 1.7s ease-in forwards; }
   @keyframes cf-fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(360px) rotate(720deg); opacity: 0; } }
@@ -214,7 +224,7 @@
   .ptag.high { background: #fbe3e3; color: #b3372f; }
   .dish-row input { width: 18px; height: 18px; accent-color: var(--red); flex: none; }
   .dish-row.excluded .nm { color: #c4b6a8; text-decoration: line-through; }
-  footer { margin-top: 22px; font-size: 12px; color: var(--muted); line-height: 1.9; }
+  footer { margin-top: 22px; font-size: 12px; color: var(--muted); line-height: 1.9; text-align: center; }
   footer b { color: var(--ink-soft); }
 </style>
 </head>
@@ -273,10 +283,12 @@
   <div class="wrap">
     <button class="back-link" id="backTo2">← 换个状态</button>
     <div class="gift-stage">
-      <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+      <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><span class="spark s4">✦</span><span class="spark s5">✦</span>
       <div class="gift-glow"></div>
+      <div class="gift-rays"></div>
       <div class="confetti-layer" id="confetti"></div>
       <div class="gift" id="giftBox">
+        <div class="gift-ring"></div>
         <div class="gift-shadow"></div>
         <div class="gift-bow"><i></i></div>
         <div class="gift-lid"></div>
@@ -317,7 +329,7 @@
       <div id="menuList"></div>
     </div>
 
-    <footer>21 家店名由用户 2026-12-07 实拍门头核实；只推店名、不推菜名、不写价格。</footer>
+    <footer id="healthTip"></footer>
   </div>
 </section>
 
@@ -749,6 +761,25 @@ document.getElementById('soundBtn').addEventListener('click', function(){
   if (soundOn) blip();
 });
 
+// ---------- 健康提示：每天轮换一句温馨嘱咐（v8 起替代页脚核实文案） ----------
+var HEALTH_TIPS = [
+  '陈总，午饭吃七分饱，下午才不犯困。',
+  '猪脚饭虽香，汤少喝两口，记得多喝水。',
+  '吃完别急着坐，起来走走，晒晒太阳。',
+  '爱吃鸡腿饭也没关系，今天这顿吃得开心就好。',
+  '天冷喝点热汤暖暖胃，天热多喝水。',
+  '辣的吃多了，记得喝点水，胃会舒服点。',
+  '中午吃好一点，晚上就吃清淡一点。',
+  '饭后散散步，消消食，回来再干活。'
+];
+function renderHealthTip(){
+  var el = document.getElementById('healthTip');
+  if (!el) return;
+  var day = Math.floor(Date.now() / 86400000);
+  el.textContent = '✦ ' + HEALTH_TIPS[day % HEALTH_TIPS.length];
+}
+
+renderHealthTip();
 renderPlanets();
 selectState('whatever');
 renderToday();
